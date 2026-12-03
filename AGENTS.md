@@ -1,14 +1,57 @@
-Estoy desarrollando SIGIC, Sistema de Gestión y Seguimiento de Incidencias Comunitarias para ASOCEINORT.
+# SIGIC - Contexto del proyecto
 
-El proyecto ya tiene frontend React 19 + TypeScript + Vite 8 y backend Node.js + Express 5 + TypeScript. La arquitectura prevista incluye PostgreSQL + PostGIS, Prisma, bcrypt y JWT.
+Sistema de Gestión y Seguimiento de Incidencias Comunitarias para ASOCEINORT.
 
-El diseño oficial está en Figma:
-https://www.figma.com/design/OjAfinqHMLED4Q0h3I6E3S/SIGIC-%E2%80%94-Plataforma-Web-Responsiva--copia-?node-id=0-1
+## Arquitectura
 
-IMPORTANTE: Trabajaremos únicamente con la página 'SIGIC — Prototipo responsivo'. Debe convertirse en una única plataforma web responsive adaptable a escritorio, tablet y móvil. NO trabajaremos con la página 'SIGIC — Vistas móviles'.
+- Frontend: React 19, TypeScript y Vite 8.
+- Backend: Node.js, Express 5, TypeScript, Prisma y PostgreSQL/PostGIS.
+- Autenticación: JWT y bcrypt. No añadir frameworks ni librerías UI sin necesidad.
+- Usar componentes funcionales, hooks existentes, validación con Zod y consultas Prisma tipadas.
 
-Existen cuatro perfiles: Residente, Administración, Directiva y Personal Operativo. La selección visual del perfil no otorga permisos; el backend debe verificar los roles reales.
+## Estructura
 
-Primera fase: selección de perfiles e inicio de sesión, siguiendo fielmente Figma. No instalar librerías innecesarias ni reemplazar la arquitectura existente.
+### Frontend (`frontend/src`)
 
-Primero revisa el repositorio actual y prepara un archivo AGENTS.md con este contexto y las convenciones del proyecto. No implementes funcionalidades todavía; presenta tu evaluación y los pasos propuestos.
+- `App.tsx`: composición de pantallas y navegación.
+- `features/auth`, `features/resident`, `features/admin`, `features/directiva`: UI y lógica de cada perfil.
+- `shared/api.ts`: cliente HTTP, contratos y llamadas a la API.
+- `shared/types`: tipos compartidos entre funcionalidades.
+- `main.tsx`: montaje de React y proveedores.
+
+Mantener la lógica específica dentro de su feature; compartir solo utilidades y contratos realmente comunes. Mantener los estilos globales en los CSS existentes y no duplicar componentes sin necesidad.
+
+### Backend (`backend/src`)
+
+- `routes`: montaje de endpoints agrupados por área funcional.
+- `middleware`: autenticación, autorización, manejo de errores y tipos de Express.
+- `schemas`: validaciones Zod separadas por dominio; `schemas.ts` actúa como barrel de compatibilidad para las rutas.
+- `services`: lógica compartida independiente de Express.
+- `lib`: clientes e integraciones de infraestructura.
+- Prisma genera su cliente en `backend/generated/prisma`; no guardar copias generadas dentro de `src`.
+
+Mantener las rutas y contratos HTTP actuales salvo que el cambio funcional lo requiera. Validar entradas en los bordes, usar `HttpError` para errores esperados y conservar el manejo centralizado de errores.
+
+## Reglas funcionales
+
+- Solo Residente, Administración y Directiva tienen cuenta y pueden autenticarse.
+- Personal Operativo es una entidad administrativa sin usuario, login, dashboard ni rutas propias.
+- La selección visual del perfil solo orienta la navegación; nunca concede permisos.
+- El backend debe validar el rol real del usuario en cada operación protegida con JWT y `authorize(...)`.
+- Administración gestiona personal operativo, asignaciones y avances o resoluciones.
+- Las asignaciones conservan área, trabajador opcional, responsable administrativo y vigencia.
+- El historial registra al usuario autenticado y al trabajador involucrado cuando corresponda.
+- Directiva accede a información de supervisión sin datos personales innecesarios.
+
+## Diseño y responsive
+
+- La única referencia visual de Figma es la página `SIGIC — Prototipo responsivo`:
+  https://www.figma.com/design/OjAfinqHMLED4Q0h3I6E3S/SIGIC-%E2%80%94-Plataforma-Web-Responsiva--copia-?node-id=0-1
+- No usar la página `SIGIC — Vistas móviles`.
+- Implementar una plataforma compartida responsive para escritorio, tablet y móvil.
+
+## Validación
+
+- Frontend: `cd frontend && npm run build && npm run lint`
+- Backend: `cd backend && npm run db:generate && npm run typecheck`
+- `db:generate` y `build` requieren `DATABASE_URL` por la configuración actual de Prisma.
