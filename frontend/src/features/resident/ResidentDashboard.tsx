@@ -1,5 +1,13 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { ApiError, createIncident, getIncidentTypes, getMyIncident, getMyIncidents, type Incident, type IncidentType } from '../services/api'
+import {
+  ApiError,
+  createIncident,
+  getIncidentTypes,
+  getMyIncident,
+  getMyIncidents,
+  type Incident,
+  type IncidentType,
+} from '../../services/api'
 import { useAuth } from '../auth/AuthContext'
 
 type ResidentDashboardProps = { path: string; onNavigate: (path: string) => void }
@@ -22,7 +30,7 @@ function Header({ onNavigate, onLogout, title }: { onNavigate: ResidentDashboard
     <header className="resident-header">
       <button className="brand-mark resident-brand" onClick={() => onNavigate('/residente')} type="button">
         <span className="brand-mark__name">SIGIC</span>
-        <span className="brand-mark__tagline">Gestion Comunitaria</span>
+        <span className="brand-mark__tagline">Gestión Comunitaria</span>
       </button>
       <div className="resident-header__actions">
         <span className="resident-header__title">{title}</span>

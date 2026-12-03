@@ -2,7 +2,32 @@
 /* eslint-disable react-hooks/set-state-in-effect, react-hooks/exhaustive-deps */
 import { useEffect, useState, type FormEvent } from 'react'
 import { useAuth } from '../auth/AuthContext'
-import { ApiError, addActivity, addObservation, changeIncidentStatus, createArea, createAssignment, createWorker, getActivities, getAdminIncident, getAdminIncidents, getAreas, getHistory, getWorkers, reassign, resolveIncident, updateArea, updateAssignmentStatus, updateWorker, type Activity, type AdminAssignment, type AdminIncident, type Area, type HistoryEvent, type Worker } from '../services/api'
+import {
+  ApiError,
+  addActivity,
+  addObservation,
+  changeIncidentStatus,
+  createArea,
+  createAssignment,
+  createWorker,
+  getActivities,
+  getAdminIncident,
+  getAdminIncidents,
+  getAreas,
+  getHistory,
+  getWorkers,
+  reassign,
+  resolveIncident,
+  updateArea,
+  updateAssignmentStatus,
+  updateWorker,
+  type Activity,
+  type AdminAssignment,
+  type AdminIncident,
+  type Area,
+  type HistoryEvent,
+  type Worker,
+} from '../../services/api'
 
 type Props = { path: string; onNavigate: (path: string) => void }
 const statuses = ['PENDIENTE', 'EN_REVISION', 'ASIGNADA', 'EN_PROCESO', 'ATENDIDA', 'RESUELTA', 'RECHAZADA']
@@ -10,7 +35,7 @@ const date = (value: string) => new Intl.DateTimeFormat('es-EC', { dateStyle: 'm
 const statusText = (value: string) => value.replaceAll('_', ' ').toLowerCase().replace(/(^|\s)\S/g, (x) => x.toUpperCase())
 
 function Header({ onNavigate, logout, title }: { onNavigate: Props['onNavigate']; logout: () => void; title: string }) {
-  return <header className="resident-header"><button className="brand-mark resident-brand" onClick={() => onNavigate('/administracion')} type="button"><span className="brand-mark__name">SIGIC</span><span className="brand-mark__tagline">Gestion Comunitaria</span></button><div className="resident-header__actions"><span className="resident-header__title">{title}</span><button className="text-button" onClick={logout} type="button">Cerrar sesión</button></div></header>
+  return <header className="resident-header"><button className="brand-mark resident-brand" onClick={() => onNavigate('/administracion')} type="button"><span className="brand-mark__name">SIGIC</span><span className="brand-mark__tagline">Gestión Comunitaria</span></button><div className="resident-header__actions"><span className="resident-header__title">{title}</span><button className="text-button" onClick={logout} type="button">Cerrar sesión</button></div></header>
 }
 function ErrorBox({ value }: { value: string }) { return value ? <p className="auth-error-message" role="alert">{value}</p> : null }
 
